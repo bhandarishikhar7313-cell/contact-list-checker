@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact list checker: find duplicates, typos and gaps in a B2B list</title>
+<meta name="description" content="Paste a contact list and see duplicate emails, mistyped domains, shared inboxes and missing details. Free, with no sign-up. Lists are not saved.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Is your contact list ready to send?</h1>
+    <p>Paste it here to find repeated emails, typos and missing details. The list is sent to our server to be checked and is not saved.</p>
+  </header>
+
+  <section class="input" aria-label="Your list">
+    <label for="list">Contact list, with an Email column</label>
+    <textarea id="list" rows="8" spellcheck="false" placeholder="Name, Company, Title, Email, Phone"></textarea>
+    <div class="actions">
+      <button id="check" class="main">Check list</button>
+      <label class="file">Choose CSV<input id="file" type="file" accept=".csv,.tsv,.txt,text/csv"></label>
+      <button id="sample">Try a sample</button>
+    </div>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <section id="result" hidden tabindex="-1" aria-label="Result">
+    <h2 id="headline"></h2>
+    <div id="bar" class="bar" aria-hidden="true"></div>
+    <div class="filters" role="group" aria-label="Show contacts">
+      <button data-show="all"></button>
+      <button data-show="fix"></button>
+      <button data-show="look"></button>
+      <button data-show="ready"></button>
+    </div>
+    <ul id="summary"></ul>
+    <div class="scroll"><table>
+      <thead><tr><th>No.</th><th>Contact</th><th>What we found</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="more"></p>
+    <button id="download" class="main">Download checked list</button>
+    <p class="hint">Repeated emails are left out. Nothing else is changed; notes go in extra columns.</p>
+    <aside id="gaps"></aside>
+  </section>
+
+  <footer>
+    <p>This checks how a list is written. It can't tell whether a mailbox exists, so verify emails before a big send.</p>
+    <p>Independent demo by Shikhar Bhandari, built with Claude Code for an internship application. Not an AeroLeads product.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
